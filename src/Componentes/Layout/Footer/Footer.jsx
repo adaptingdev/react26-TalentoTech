@@ -20,7 +20,7 @@ function Footer() {
           <ul className={styles.lista}>
             <li><Link to='/'>Inicio</Link></li>
             <li><Link to='/productos'>Productos</Link></li>
-            <li><Link to='/nuevo'>Contacto</Link></li>
+            <li><Link to='/nosotros'>Nosotros</Link></li>
           </ul>
         </div>
 
