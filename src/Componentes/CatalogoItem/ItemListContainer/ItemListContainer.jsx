@@ -1,8 +1,7 @@
 import styles from "./ItemListContainer.module.css";
 import { ItemList } from "../ItemList/ItemList";
 import { useEffect, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../../../Firestore/config";
+import { readProductos } from "../../../Services/productosServices";
 
 export function ItemListContainer({ mensaje }) {
 
@@ -11,15 +10,9 @@ export function ItemListContainer({ mensaje }) {
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-    const productosDB = collection(db, "productos");
-    
-    getDocs(productosDB)
-      .then((resp) => {
-        setProductos(
-          resp.docs.map((doc) => {
-            return { ...doc.data(), id: doc.id };
-          })
-        );
+      readProductos()
+      .then((datos) => {
+        setProductos(datos);
       })
       .catch((error) => {
         console.error("Error en Firestore:", error);

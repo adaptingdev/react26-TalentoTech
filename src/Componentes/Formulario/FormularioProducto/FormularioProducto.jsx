@@ -1,78 +1,123 @@
 import styles from "./FormularioProducto.module.css";
 
-function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, cargando }) {
+function FormularioProducto({
+  datosForm,
+  manejarCambio,
+  manejarEnvio,
+  modoEdicion = false,
+  onCancelar
+}) {
   return (
-    <form className={styles.contenedorForm} onSubmit={manejarEnvio}>
-      <h3 className={styles.titulo}>Agregar nuevo producto</h3>
+    <form onSubmit={manejarEnvio} className={styles.formulario}>
+      <h3>{modoEdicion ? "Editar producto" : "Agregar nuevo producto"}</h3>
 
-      <div className={styles.grupoInput}>
-        <label className={styles.label} htmlFor="nombre">Nombre del producto</label>
+      <div>
+        <label htmlFor="id">ID: </label>
         <input
-          className={styles.input}
+          id="id"
+          type="text"
+          name="id"
+          placeholder="Ej: 6914"
+          value={datosForm.id}
+          onChange={manejarCambio}
+          disabled={modoEdicion}
+          required
+          title="Solo letras, números, guiones y guiones bajos"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="nombre">Nombre del producto: </label>
+        <input
+          id="nombre"
           type="text"
           name="nombre"
-          placeholder="Ej: Barritas proteina x80gr"
-          value={datosForm?.nombre || ""}
+          placeholder="Ej: Whey Protein Isolate 1kg Chocolate"
+          value={datosForm.nombre}
           onChange={manejarCambio}
-          disabled={cargando}
+          required
+          minLength={3}
+          maxLength={80}
         />
       </div>
 
-      <div className={styles.grupoInput}>
-        <label className={styles.label}>Precio:</label>
-        <input 
-          className={styles.input}
-          type="number" 
-          placeholder="Ej: 1500"
+      <div>
+        <label htmlFor="precio">Precio: </label>
+        <input
+          id="precio"
+          type="number"
           name="precio"
-          value={datosForm?.precio || ""}
+          placeholder="Ej: 40000"
+          value={datosForm.precio}
           onChange={manejarCambio}
-          disabled={cargando}
+          min="0.01"
+          step="0.01"
+          required
         />
       </div>
 
-      <div className={styles.grupoInput}>
-        <label className={styles.label}>ID:</label>
-        <input 
-          className={styles.input}
-          type="text" 
-          placeholder="Ej: 57812"
-          name="id"
-          value={datosForm?.id || ""}
-          onChange={manejarCambio}
-          disabled={cargando}
-        />
-      </div>
-
-      <div className={styles.grupoInput}>
-        <label className={styles.label}>Stock:</label>
-        <input 
-          className={styles.input}
-          type="number" 
-          placeholder="Ej: 5"
+      <div>
+        <label htmlFor="stock">Stock: </label>
+        <input
+          id="stock"
+          type="number"
           name="stock"
-          value={datosForm?.stock || ""}
-          onChange={manejarCambio} 
-          disabled={cargando}
+          placeholder="Ej: 15"
+          value={datosForm.stock}
+          onChange={manejarCambio}
+          min="0"
+          step="1"
+          required
         />
       </div>
 
-      <div className={styles.grupoInput}>
-        <label className={styles.label}>Imagen:</label>
-        <input 
-          className={styles.input}
-          type="file"
+      <div>
+        <label htmlFor="imagen">Imagen (URL): </label>
+        <input
+          id="imagen"
+          type="url"
           name="imagen"
-          onChange={manejarCambioImagen}
-          disabled={cargando}
+          placeholder="https://ejemplo.com/whey-protein.jpg"
+          value={datosForm.imagen}
+          onChange={manejarCambio}
+        />
+      </div>
+      
+      <div>
+        <label htmlFor="detalle">Descripción del producto: </label>
+        <input
+          id="detalle"
+          type="text"
+          name="detalle"
+          placeholder="Ej: Proteína aislada de suero de rápida absorción..."
+          value={datosForm.detalle}
+          onChange={manejarCambio}
+          required
+          minLength={10}
+          maxLength={80}
+        />
+      </div>
+      
+      <div>
+        <label htmlFor="oferta">Producto en oferta</label>			
+        <input
+          id="oferta"
+          type="checkbox"
+          name="oferta"
+          checked={datosForm.oferta}
+          onChange={manejarCambio}
         />
       </div>
 
-      <button className={styles.botonSubmit} 
-      type="submit"
-      disabled={cargando}>
-        {cargando ? "Subiendo imagen" : "Guardar producto"}
+      <button type="submit">
+        {modoEdicion ? "Actualizar producto" : "Guardar producto"}
       </button>
+
+      {modoEdicion && (
+        <button type="button" onClick={onCancelar}>
+          Cancelar edición
+        </button>
+      )}
     </form>
   );
 }

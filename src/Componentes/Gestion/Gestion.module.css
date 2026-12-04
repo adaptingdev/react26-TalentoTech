@@ -1,0 +1,61 @@
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  min-height: 80vh;
+  color: #f8fafc;
+  box-sizing: border-box;
+}
+
+.container > h2:first-of-type {
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #22c55e;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 0.75rem;
+}
+
+.container > h2:not(:first-of-type) {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid #22c55e;
+}
+
+.mensajeEstado {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  padding: 2rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  margin: 2rem auto;
+  max-width: 500px;
+}
+
+.error {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .container > h2:first-of-type {
+    font-size: 1.65rem;
+  }
+
+  .container > h2:not(:first-of-type) {
+    font-size: 1.2rem;
+  }
+}

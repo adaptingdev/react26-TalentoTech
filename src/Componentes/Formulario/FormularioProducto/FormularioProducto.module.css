@@ -1,97 +1,149 @@
-.contenedorForm {
+.formulario {
+  width: 100%;
+  max-width: 720px;
   background-color: #1e293b;
   border: 1px solid #334155;
+  border-top: 4px solid #22c55e;
   border-radius: 12px;
-  padding: 2.5rem 2rem;
-  max-width: 700px;
-  width: 100%;
-  margin: 6rem auto;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-}
-
-.titulo {
+  padding: 2rem;
+  margin: 1rem auto 2.5rem auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  box-sizing: border-box;
   color: #f8fafc;
-  font-size: 1.6rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 2rem;
-  letter-spacing: -0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.grupoInput {
+.formulario h3 {
+  grid-column: 1 / -1;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #22c55e;
+  margin: 0 0 0.5rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #334155;
+}
+
+.formulario div {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.4rem;
-  text-align: left;
+  gap: 0.45rem;
 }
 
-.label {
-  color: #cbd5e1;
+.formulario div:nth-of-type(2),
+.formulario div:nth-of-type(5),
+.formulario div:nth-of-type(6) {
+  grid-column: 1 / -1;
+}
+
+.formulario label {
   font-size: 0.9rem;
   font-weight: 600;
+  color: #cbd5e1;
 }
 
-.input {
+.formulario input:not([type="checkbox"]) {
+  width: 100%;
   background-color: #0f172a;
   border: 1px solid #334155;
   border-radius: 8px;
-  padding: 0.75rem 1rem;
-  color: #f8fafc;
+  padding: 0.7rem 0.9rem;
   font-size: 0.95rem;
-  outline: none;
+  color: #f8fafc;
+  box-sizing: border-box;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.input:focus {
+.formulario input:not([type="checkbox"])::placeholder {
+  color: #64748b;
+}
+
+.formulario input:not([type="checkbox"]):focus {
+  outline: none;
   border-color: #22c55e;
   box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
 }
 
-.input::placeholder {
+.formulario input:disabled {
+  background-color: #0f172a;
   color: #64748b;
+  cursor: not-allowed;
+  border-color: #334155;
+  opacity: 0.7;
 }
 
-.input[type="file"] {
-  padding: 0.5rem;
+.formulario div:nth-of-type(7) {
+  grid-column: 1 / -1;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-top: 0.25rem;
+}
+
+.formulario input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #22c55e;
   cursor: pointer;
-  color: #94a3b8;
+  margin: 0;
 }
 
-.input[type="file"]::-webkit-file-upload-button {
-  background-color: #334155;
-  color: #f8fafc;
-  border: none;
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  margin-right: 0.8rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.input[type="file"]::-webkit-file-upload-button:hover {
-  background-color: #475569;
-}
-
-.botonSubmit {
-  width: 100%;
+.formulario button[type="submit"] {
+  grid-column: 1 / -1;
   background-color: #22c55e;
-  color: #052e16;
-  font-weight: 500;
+  color: #0f172a;
   font-size: 1rem;
-  padding: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   border: none;
   border-radius: 8px;
+  padding: 0.85rem 1.5rem;
+  margin-top: 0.5rem;
   cursor: pointer;
-  margin-top: 1rem;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.botonSubmit:hover {
+.formulario button[type="submit"]:hover {
   background-color: #16a34a;
   transform: translateY(-1px);
 }
 
-.botonSubmit:active {
-  transform: translateY(0);
+.formulario button[type="button"] {
+  grid-column: 1 / -1;
+  background-color: transparent;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.formulario button[type="button"]:hover {
+  color: #f87171;
+  border-color: #f87171;
+  background-color: rgba(248, 113, 113, 0.1);
+}
+
+@media (max-width: 600px) {
+  .formulario {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .formulario h3 {
+    font-size: 1.15rem;
+  }
 }

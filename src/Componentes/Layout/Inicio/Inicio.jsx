@@ -23,7 +23,7 @@ export function Inicio() {
       }));
 
       const productosFiltrados = datos.filter(
-        (producto) => producto.destacado === true
+        (producto) => producto.destacado === true || producto.oferta === true
       );
 
       if (productosFiltrados.length === 0) {

@@ -1,36 +1,42 @@
 import styles from "./EquipoListContainer.module.css";
 import { useEffect, useState } from "react";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../../../Firestore/config"; // Ajustá los "../" según la profundidad de tu carpeta EquipoListContainer
 import { EquipoList } from "../EquipoList/EquipoList";
 
 export function EquipoListContainer({ mensaje }) {
-
   const [equipo, setEquipo] = useState([]);
-
   const [error, setError] = useState(null);
-
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-    fetch("/data/equipo.json")
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error("No se pudo cargar la información de los integrantes.");
+    const nosotrosRef = collection(db, "nosotros");
+
+    getDocs(nosotrosRef)
+      .then((resp) => {
+        if (resp.empty) {
+          throw new Error("No se encontró información de los integrantes.");
         }
-        return respuesta.json();
-      })
-      .then((datos) => {
+
+        const datos = resp.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+
         setEquipo(datos);
       })
-      .catch((error) => {
-        setError(error.message);
+      .catch((err) => {
+        setError(err.message);
       })
       .finally(() => {
         setCargando(false);
       });
   }, []);
+
   if (cargando) {
     return <p>Cargando integrantes, por favor espere...</p>;
   }
+
   if (error) {
     return <p>Error: {error}</p>;
   }

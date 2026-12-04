@@ -1,0 +1,134 @@
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 2fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-left: 4px solid #22c55e;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: #f8fafc;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.item:hover {
+  border-color: #22c55e;
+  transform: translateX(4px);
+}
+
+.item span:nth-of-type(1) {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+
+.item span:nth-of-type(2) {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #22c55e;
+}
+
+.item span:nth-of-type(3) {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  text-align: center;
+  width: fit-content;
+}
+
+.item span:nth-of-type(4) {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+.item span:nth-of-type(5) {
+  display: none;
+}
+
+.item button:nth-of-type(1) {
+  background-color: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.item button:nth-of-type(1):hover {
+  background-color: #22c55e;
+  color: #0f172a;
+}
+
+.item button:nth-of-type(2) {
+  background-color: transparent;
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.item button:nth-of-type(2):hover {
+  background-color: #ef4444;
+  color: #f8fafc;
+}
+
+@media (max-width: 768px) {
+  .item {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    padding: 0.95rem 1rem;
+  }
+
+  .item span:nth-of-type(1) {
+    grid-column: 1 / -1;
+    font-size: 1rem;
+  }
+
+  .item span:nth-of-type(2) {
+    grid-column: 1 / 2;
+  }
+
+  .item span:nth-of-type(3) {
+    grid-column: 2 / 3;
+    justify-self: end;
+  }
+
+  .item span:nth-of-type(4) {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  .item button:nth-of-type(1) {
+    grid-column: 1 / 2;
+    margin-top: 0.5rem;
+  }
+
+  .item button:nth-of-type(2) {
+    grid-column: 2 / 3;
+    margin-top: 0.5rem;
+  }
+}
